@@ -1,0 +1,337 @@
+/* Единая основа для лендингов GetCourse.
+   Для нового проекта меняйте только значения в :root.
+   Пользовательские секции оборачивайте классом .gc-site или собственным gc-* классом. */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Проектная палитра */
+  --gc-color-background: #ffffff;
+  --gc-color-surface: #f7f7f7;
+  --gc-color-text: #333333;
+  --gc-color-text-muted: #666666;
+  --gc-color-primary: #277ec0;
+  --gc-color-primary-hover: #1d659b;
+  --gc-color-secondary: #e87019;
+  --gc-color-border: #dedede;
+  --gc-color-success: #27864a;
+  --gc-color-error: #c62828;
+
+  /* Проектная типографика */
+  --gc-font-heading: 'Inter', Arial, sans-serif;
+  --gc-font-body: 'Inter', Arial, sans-serif;
+  --gc-font-size-base: 18px;
+  --gc-line-height-body: 1.55;
+  --gc-line-height-heading: 1.2;
+
+  /* Родные текстовые классы GetCourse: значения для десктопа */
+  --gc-size-h1: 52px;
+  --gc-size-h2: 42px;
+  --gc-size-h3: 32px;
+  --gc-size-h4: 24px;
+  --gc-size-text: 18px;
+  --gc-size-description: 16px;
+  --gc-size-button: 18px;
+  --gc-color-heading: var(--gc-color-text);
+  --gc-color-body: var(--gc-color-text);
+  --gc-color-description: var(--gc-color-text-muted);
+  --gc-color-button-text: #ffffff;
+
+  /* Родные текстовые классы GetCourse: значения для мобильных */
+  --gc-size-h1-mobile: 34px;
+  --gc-size-h2-mobile: 30px;
+  --gc-size-h3-mobile: 24px;
+  --gc-size-h4-mobile: 20px;
+  --gc-size-text-mobile: 16px;
+  --gc-size-description-mobile: 14px;
+  --gc-size-button-mobile: 16px;
+
+  /* Единая геометрия */
+  --gc-content-width: 1300px;
+  --gc-radius-small: 8px;
+  --gc-radius-medium: 16px;
+  --gc-radius-large: 24px;
+  --gc-space-1: 8px;
+  --gc-space-2: 16px;
+  --gc-space-3: 24px;
+  --gc-space-4: 40px;
+  --gc-space-5: 64px;
+  --gc-button-radius: 12px;
+  --gc-button-padding-y: 16px;
+  --gc-button-padding-x: 28px;
+  --gc-shadow-card: 0 8px 28px rgb(0 0 0 / 8%);
+  --gc-transition: 180ms ease;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.my-container,
+.container {
+  max-width: var(--gc-content-width) !important;
+}
+
+/* Слой 1: родные блоки и классы GetCourse.
+   Если конкретная форма использует иные классы, сначала выясните их по странице/DOM. */
+.f-header,
+.f-header p,
+.f-header-52,
+.f-header-42,
+.f-header-36,
+.f-header-32,
+.f-header-28 {
+  color: var(--gc-color-heading);
+  font-family: var(--gc-font-heading) !important;
+  line-height: var(--gc-line-height-heading);
+}
+
+.f-header-52 { font-size: var(--gc-size-h1) !important; }
+.f-header-42 { font-size: var(--gc-size-h2) !important; }
+.f-header-36 { font-size: var(--gc-size-h3) !important; }
+.f-header-32 { font-size: var(--gc-size-h3) !important; }
+.f-header-28 { font-size: var(--gc-size-h4) !important; }
+
+.f-text,
+.f-subheader {
+  color: var(--gc-color-body);
+  font-family: var(--gc-font-body) !important;
+  font-size: var(--gc-size-text) !important;
+  line-height: var(--gc-line-height-body);
+}
+
+.description,
+.discription {
+  color: var(--gc-color-description);
+  font-family: var(--gc-font-body) !important;
+  font-size: var(--gc-size-description) !important;
+  line-height: var(--gc-line-height-body);
+}
+
+.f-input,
+.global-confirm-checkbox-block {
+  color: var(--gc-color-body);
+  font-family: var(--gc-font-body) !important;
+  font-size: var(--gc-size-text) !important;
+  line-height: var(--gc-line-height-body);
+}
+
+.f-btn {
+  font-size: var(--gc-size-button) !important;
+}
+
+/* Слой 2: пользовательские блоки, написанные целиком на HTML */
+.gc-site {
+  color: var(--gc-color-text);
+  font-family: var(--gc-font-body);
+  font-size: var(--gc-font-size-base);
+  line-height: var(--gc-line-height-body);
+}
+
+.gc-site *,
+.gc-site *::before,
+.gc-site *::after {
+  box-sizing: border-box;
+}
+
+.gc-site h1,
+.gc-site h2,
+.gc-site h3,
+.gc-site h4 {
+  font-family: var(--gc-font-heading) !important;
+  color: var(--gc-color-heading);
+  line-height: var(--gc-line-height-heading);
+}
+
+.gc-site p,
+.gc-site li,
+.gc-site label,
+.f-input,
+.global-confirm-checkbox-block,
+.f-text,
+.description,
+.f-subheader {
+  font-family: var(--gc-font-body) !important;
+  color: var(--gc-color-text);
+  line-height: var(--gc-line-height-body);
+}
+
+.gc-site a,
+a {
+  color: var(--gc-color-primary);
+  text-decoration: none;
+  transition: color var(--gc-transition);
+}
+
+.gc-site a:hover,
+a:hover {
+  color: var(--gc-color-primary-hover);
+}
+
+.gc-site a:focus-visible,
+.gc-site button:focus-visible,
+.gc-site input:focus-visible,
+.gc-site textarea:focus-visible,
+.gc-site select:focus-visible {
+  outline: 3px solid var(--gc-color-secondary);
+  outline-offset: 3px;
+}
+
+.gc-site img,
+.gc-site video {
+  max-width: 100%;
+  height: auto;
+}
+
+.gc-site img {
+  display: block;
+}
+
+.gc-accent {
+  color: var(--gc-color-secondary) !important;
+}
+
+/* Типовые заголовки GetCourse: уточняйте доступность классов на конкретной теме. */
+.f-header-36 p,
+.gc-site .gc-title {
+  font-weight: 600 !important;
+}
+
+/* Кнопки стандартных форм GetCourse и пользовательские кнопки в .gc-site. */
+.f-btn,
+.gc-site .gc-button,
+.gc-site button,
+.gc-site input[type='submit'] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: var(--gc-button-padding-y) var(--gc-button-padding-x);
+  border: 0;
+  border-radius: var(--gc-button-radius);
+  background: var(--gc-color-primary);
+  color: #ffffff !important;
+  font-family: var(--gc-font-body) !important;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color var(--gc-transition), transform var(--gc-transition), box-shadow var(--gc-transition);
+}
+
+.f-btn:hover,
+.gc-site .gc-button:hover,
+.gc-site button:hover,
+.gc-site input[type='submit']:hover {
+  background: var(--gc-color-primary-hover);
+  color: #ffffff !important;
+}
+
+.gc-site .gc-button:active,
+.gc-site button:active {
+  transform: translateY(1px);
+}
+
+/* Формы GetCourse. Сохраняйте системные подписи, согласия и сообщения валидации. */
+.f-input,
+.gc-site input:not([type='checkbox']):not([type='radio']),
+.gc-site textarea,
+.gc-site select {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid var(--gc-color-border);
+  border-radius: var(--gc-radius-small);
+  background: var(--gc-color-background);
+  color: var(--gc-color-text);
+  font: inherit;
+}
+
+.f-input::placeholder,
+.gc-site input::placeholder,
+.gc-site textarea::placeholder {
+  color: var(--gc-color-text-muted);
+  opacity: 1;
+}
+
+.global-confirm-checkbox-block,
+.gc-site input[type='checkbox'],
+.gc-site input[type='radio'] {
+  accent-color: var(--gc-color-primary);
+}
+
+.gc-site .gc-card {
+  padding: var(--gc-space-3);
+  border: 1px solid var(--gc-color-border);
+  border-radius: var(--gc-radius-medium);
+  background: var(--gc-color-surface);
+  box-shadow: var(--gc-shadow-card);
+}
+
+.gc-video-wrapper {
+  width: min(100%, 560px);
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: var(--gc-radius-medium);
+  background: #000000;
+  box-shadow: var(--gc-shadow-card);
+}
+
+.gc-video-wrapper video,
+.gc-video-wrapper iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+@keyframes gc-soft-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+}
+
+.gc-animate-pulse {
+  animation: gc-soft-pulse 2.4s ease-in-out infinite;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --gc-font-size-base: 16px;
+    --gc-space-4: 32px;
+    --gc-space-5: 48px;
+    --gc-button-padding-y: 14px;
+    --gc-button-padding-x: 22px;
+  }
+
+  .f-header-52 { font-size: var(--gc-size-h1-mobile) !important; }
+  .f-header-42 { font-size: var(--gc-size-h2-mobile) !important; }
+  .f-header-36,
+  .f-header-32 { font-size: var(--gc-size-h3-mobile) !important; }
+  .f-header-28 { font-size: var(--gc-size-h4-mobile) !important; }
+  .f-text,
+  .f-subheader,
+  .f-input,
+  .global-confirm-checkbox-block { font-size: var(--gc-size-text-mobile) !important; }
+  .description,
+  .discription { font-size: var(--gc-size-description-mobile) !important; }
+  .f-btn { font-size: var(--gc-size-button-mobile) !important; }
+}
+
+@media (max-width: 560px) {
+  .gc-video-wrapper {
+    border-radius: var(--gc-radius-small);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
